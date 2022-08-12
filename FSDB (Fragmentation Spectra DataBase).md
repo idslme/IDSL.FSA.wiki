@@ -1,4 +1,3 @@
-# FSDB (Fragmentation Spectra DataBase)
 FSDB objects are R readable objects from one or several msp files. FSDB objects facilitate msp annotation and msp data parsing in the R environment. In the *FSDB (Fragmentation Spectra DataBase)* folder, we uploaded FSDB files for GNPS and MoNA public libraries.
 
 ## `msp2FSdb`
