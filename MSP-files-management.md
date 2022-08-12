@@ -87,7 +87,7 @@ This `FSA_uniqueMSPblockTagger` module performs pairwise MSP blocks analysis to 
 
 ***minEntropySimilarity:*** Minimum entropy similarity score
 
-***noiseRemovalRatio:*** Noise level removal relative to the basepeak to measure entropy similarity score (in percent)
+***noiseRemovalRatio:*** Noise level removal relative to the basepeak to measure entropy similarity score (%)
 
 ***allowedNominalMass:*** c(`TRUE`, `FALSE`). Select `TRUE` only for nominal mass analysis.
 
