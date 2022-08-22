@@ -11,10 +11,10 @@ The `mgf2msp` convert Mascot generic format files (*.mgf*) into NIST mass spectr
 
 The converted files are stored in the same directory with an *.msp* extension.
 
-## `mspSpiltterPosNeg`
-In many instances, msp public libraries include both positive and negative fragmentation data in one msp file. Therefore, IDSL.FSA utilized a module, `mspSpiltterPosNeg`, to separate positive and negative msp blocks for a rapid and efficient annotation. This module is so easy to use:
+## `mspSplitterPosNeg`
+In many instances, msp public libraries include both positive and negative fragmentation data in one msp file. Therefore, IDSL.FSA utilized a module, `mspSplitterPosNeg`, to separate positive and negative msp blocks for a rapid and efficient annotation. This module is so easy to use:
 
-	mspSpiltterPosNeg(path = getwd(), mspFileName = "", number_processing_threads = 1)
+	mspSplitterPosNeg(path = getwd(), mspFileName = "", number_processing_threads = 1)
 
 ***path:*** Location of the original msp file
 
