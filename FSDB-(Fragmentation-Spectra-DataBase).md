@@ -1,7 +1,7 @@
-FSDB objects are R readable objects from one or several msp files. FSDB objects facilitate msp annotation and msp data parsing in the R environment. In the *FSDB (Fragmentation Spectra DataBase)* folder, we uploaded FSDB files for GNPS and MoNA public libraries.
+FSDB objects are R readable objects from one or several *.msp* files. FSDB objects facilitate *.msp* file annotation and data parsing in the R environment. **FSDB** files for GNPS and MoNA public libraries can be accessed from this link.
 
 ## `msp2FSdb`
-The `msp2FSdb` module of the IDSL.FSA is used to generate FSDB objects. This module was designed to be consistent with various msp structures particularly from NIST, GNPS, MoNA, IDSL.CSA libraries. The `msp2FSdb` module generally can work for any msp file as long as *Num Peaks* lines are available in the msp file.
+The `msp2FSdb` module of the IDSL.FSA is used to generate **FSDB** objects. This module was designed to be consistent with various MSP structures particularly from [**NIST**](https://chemdata.nist.gov/dokuwiki/doku.php?id=peptidew:start), [**GNPS**](https://ccms-ucsd.github.io/GNPSDocumentation/featurebasedmolecularnetworking/), [**MoNA**](https://mona.fiehnlab.ucdavis.edu/downloads), [**IDSL.CSA**](https://github.com/idslme/IDSL.CSA) libraries. The `msp2FSdb` module generally can work for any *.msp* file as long as `Num Peaks` lines are available in the *.msp* file.
 
 ### FSDB objects:
 FSDB objects are R lists consisting of seven primary objects including:
