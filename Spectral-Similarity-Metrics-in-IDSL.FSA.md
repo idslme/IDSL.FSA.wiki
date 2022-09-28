@@ -1,7 +1,9 @@
+## Spectra Markers
 To accelerate the fragment matching workflow, IDSL.FSA attempts to match a number of characteristic fragmentation peaks from library and sample fragmentation spectra before any other peaks. These characteristic fragmentation peaks are called **spectra markers** in the IDSL.FSA workflow. **SPEC0008** and **SPEC0009** parameters are used to define spectra markers for library and experimental fragmentation spectra in the *SpectraSimilarity* tab of the [FSA parameter spreadsheet](https://raw.githubusercontent.com/idslme/IDSL.FSA/main/FSA_parameters.xlsx). **SPEC0008** indicates the minimum cutoff (%) for $(relative-intensity) = (peak-intensity)/(basepeak-intensity)$ to select spectra marker peaks above this cutoff. Likewise, **SPEC0009** indicates the minimum percentage of the matched library and sample spectra markers (%) specified by **SPEC0008**. Spectra markers for tryptophan spectra are shown below.
 
 <img src='https://github.com/idslme/IDSL.FSA/blob/main/FSA_educational_files/Spectra_matching_metrics/tryptophan_spectra.png?raw=true' width="1000px" align="center" />
 
+#
 Li *et., al.* introduced [spectral entropy](https://www.nature.com/articles/s41592-021-01331-z) and demonstrated that spectral entropy can outperform dot product (also known as cosine similarity) in spectra similarity measurement. We incorporated spectral entropy as well as dot product and [normalized Euclidean mass error (NEME)](https://pubs.acs.org/doi/10.1021/acs.analchem.2c00563) in the IDSL.FSA package to provide multi-dimensional comparison between two fragmentation spectra.
 
 ## Spectral Entropy Similarity
