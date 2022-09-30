@@ -13,19 +13,25 @@ $$ S = - \sum_{p}I_p  ln(I_p) $$
 
 where $I_p$ values represent normalized intensities $(\sum I_p = 1)$.
 
-$$ EntropySimilarity = 1 - {2S^{lib:exptl} - S^{lib} - S^{exptl} \over ln⁡4} $$
+$$
+EntropySimilarity = 1 - {2S^{lib:exptl} - S^{lib} - S^{exptl} \over ln⁡4}
+$$
 
 ## Cosine Similarity (Dot Product)
 Cosine similarity measurement can only take into account peaks from the reference spectra.
 
-$$ CosineSimilarity = \sum_{i=1}^{NP} \frac{I_i^{lib}I_i^{exptl}}{{\sqrt {\sum_{i=1}^{NP} I_i^{lib}}}{\sqrt {\sum_{i=1}^{NP} I_i^{exptl}}}}$$
+$$
+CosineSimilarity = \sum_{i=1}^{NP} \frac{I_i^{lib}I_i^{exptl}}{{\sqrt {\sum_{i=1}^{NP} I_i^{lib}}}{\sqrt {\sum_{i=1}^{NP} I_i^{exptl}}}}
+$$
 
 where $I_i$, $NP$, superscripts of $lib$ and $exptl$ values represent peak intensities, number of peaks, and *library* and *experimental* fragmentation patterns, respectively.
 
 ## Normalized Euclidean Mass Error (NEME)
 Normalized Euclidean mass error (NEME) is a new metric which uses resolution power of high-resolution mass spectrometry (HRMS) instruments to evaluate quality of spectra matching. NEME is able to only take into account matched peaks.
 
-$$ NEME = \sqrt {{\sum_{i = 1}^{NP}\left(M_i^{lib} - M_i^{exptl}\right)^2}/{NP}} $$
+$$
+NEME = \sqrt {{\sum_{i = 1}^{NP}\left(M_i^{lib} - M_i^{exptl}\right)^2}/{NP}}
+$$
 
 where $M_i$, $NP$, superscripts of $lib$ and $exptl$ values represent peak masses, number of peaks, and *library* and *experimental* fragmentation patterns, respectively.
 
