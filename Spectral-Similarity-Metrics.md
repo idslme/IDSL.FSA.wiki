@@ -1,3 +1,6 @@
+## Noise removal
+Li *et., al.* suggested to use a [noise removal ratio](https://www.nature.com/articles/s41592-021-01331-z) (Default = 1%) to eliminate low abundant noisy peaks. The IDSL.FSA workflow also incorporates this data clean-up technique.
+
 ## Spectra Markers
 To accelerate the fragment matching workflow, IDSL.FSA attempts to match a number of characteristic fragmentation peaks from library and sample fragmentation spectra before any other peaks. These characteristic fragmentation peaks are called **spectra markers** in the IDSL.FSA workflow. **SPEC0009** and **SPEC0010** parameters are used to define spectra markers for library and experimental fragmentation spectra in the `SpectraSimilarity` tab of the [FSA parameter spreadsheet](https://raw.githubusercontent.com/idslme/IDSL.FSA/main/FSA_parameters.xlsx). **SPEC0009** indicates the minimum cutoff (%) for $RelativeIntensity = PeakIntensity/BasepeakIntensity$ to select spectra marker peaks above this cutoff. Likewise, **SPEC0010** indicates the minimum percentage of the matched library and sample spectra markers (%) specified by **SPEC0009**. Spectra markers for tryptophan spectra are shown below.
 
@@ -7,7 +10,7 @@ To accelerate the fragment matching workflow, IDSL.FSA attempts to match a numbe
 Li *et., al.* demonstrated [spectral entropy](https://www.nature.com/articles/s41592-021-01331-z) can outperform dot product (also known as cosine similarity) in spectra similarity measurement. We incorporated spectral entropy as well as dot product and [normalized Euclidean mass error (NEME)](https://pubs.acs.org/doi/10.1021/acs.analchem.2c00563) in the IDSL.FSA package to provide multi-dimensional comparison between two fragmentation spectra.
 
 ## Spectral Entropy Similarity
-Spectral entropy measurement includes all matched and unmatched peaks.
+**Spectral entropy** measurement includes all matched and unmatched peaks.
 
 $$ S = - \sum_{p}I_p  ln(I_p) $$
 
@@ -18,7 +21,7 @@ EntropySimilarity = 1 - {2S^{lib:exptl} - S^{lib} - S^{exptl} \over ln⁡4}
 $$
 
 ## Cosine Similarity (Dot Product)
-Cosine similarity measurement can only take into account peaks from the reference spectra.
+**Cosine similarity** measurement can only take into account peaks from the reference spectra.
 
 $$
 CosineSimilarity = \sum_{i=1}^{NP} \frac{I_i^{lib}I_i^{exptl}}{{\sqrt {\sum_{i=1}^{NP} I_i^{lib}}}{\sqrt {\sum_{i=1}^{NP} I_i^{exptl}}}}
@@ -27,7 +30,7 @@ $$
 where $I_i$, $NP$, superscripts of $lib$ and $exptl$ values represent peak intensities, number of peaks, and *library* and *experimental* fragmentation patterns, respectively.
 
 ## Normalized Euclidean Mass Error (NEME)
-Normalized Euclidean mass error (NEME) is a new metric which uses resolution power of high-resolution mass spectrometry (HRMS) instruments to evaluate quality of spectra matching. NEME is able to only cover matched peaks.
+[**Normalized Euclidean mass error** (***NEME***)](https://pubs.acs.org/doi/10.1021/acs.analchem.2c00563) is a new metric which is able to utilize resolution power of high-resolution mass spectrometry (HRMS) instruments to evaluate quality of spectra matching. ***NEME*** is able to only cover matched peaks.
 
 $$
 NEME = \sqrt {{\sum_{i = 1}^{NP}\left(M_i^{lib} - M_i^{exptl}\right)^2}/{NP}}

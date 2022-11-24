@@ -1,7 +1,7 @@
-IDSL.FSA was designed to manage MSP format mass spectrometry files with different structures. IDSL.FSA provide various tools to manage *.msp* files which a number of them are summarized below:
+IDSL.FSA was designed to manage *.msp* format mass spectrometry files with various structures with no pre-processing treatments. Additionally, IDSL.FSA provide multiple tools to manage *.msp* files which a number of them are summarized below:
 
 ## `msp2FSdb`
-The `msp2FSdb` can generate organized [Fragmentation Spectra DataBase (FSDB)](https://github.com/idslme/IDSL.FSA/wiki/Fragmentation-Spectra-DataBase-(FSDB)) libraries for data parsing.
+The `msp2FSdb` can generate organized [**Fragmentation Spectra DataBase (FSDB)**](https://github.com/idslme/IDSL.FSA/wiki/Fragmentation-Spectra-DataBase-(FSDB)) libraries for data parsing from one or more than one *.msp* files.
 
 	msp2FSdb(path = getwd(), MSPfile_vector = "", massIntegrationWindow = 0, allowedNominalMass = FALSE,
 	allowedWeightedSpectralEntropy = TRUE, noiseRemovalRatio = 0.01, number_processing_threads = 1)
@@ -24,18 +24,18 @@ The `msp2FSdb` can generate organized [Fragmentation Spectra DataBase (FSDB)](ht
 ## `mgf2msp`
 The `mgf2msp` can convert Mascot generic format files (*.mgf*) into NIST mass spectra format (*.msp*). The `mgf2msp` module is fast which requires <2 sec for *.mgf* files with ~5,000 fragmentation blocks on a single thread.
 
-	mgf2msp(path = getwd(), MGFfileName = "")
+	mgf2msp(path = getwd(), MGFfile = "")
 
 ***path:*** Location of the original *.msp* file
 
-***MGFfileName:*** Name of the mgf file with its extension
+***MGFfile:*** Name of the mgf file with its extension
 
 The converted files are stored in the same directory with *.msp* extensions.
 
-## `mspSplitterPosNeg`
-In many instances, *.msp* public libraries include both positive and negative fragmentation data in one *.msp* file. Therefore, IDSL.FSA utilized a module, `mspSplitterPosNeg`, to separate positive and negative MSP blocks for a rapid and efficient annotation. This module is so easy to use:
+## `mspPosNegSplitter`
+In many instances, *.msp* public libraries include both positive and negative fragmentation data in one *.msp* file. Therefore, IDSL.FSA utilized a module, `mspPosNegSplitter`, to separate positive and negative MSP blocks for a rapid and efficient annotation. This module is easy to use:
 
-	mspSplitterPosNeg(path = getwd(), MSPfile = "", number_processing_threads = 1)
+	mspPosNegSplitter(path = getwd(), MSPfile = "", number_processing_threads = 1)
 
 ***path:*** Location of the original *.msp* file
 

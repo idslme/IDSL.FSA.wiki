@@ -1,0 +1,3 @@
+IDSL.FSA can annotate Mascot generic format files (*.mgf*) mass spectrometry data in addition to *.msp* files. To annotate your raw DDA mass spectrometry data using the IDSL.FSA pipeline, [the MSConvert module of Proteowizard](https://proteowizard.sourceforge.io/) may be implemented to convert your raw mass spectrometry data into *.mgf* format before feeding into the IDSL.FSA pipeline.
+
+<img src='https://github.com/idslme/IDSL.FSA/blob/main/FSA_educational_files/raw2mgf/MSCovertGUI.png?raw=true' width="1000px" align="center" />

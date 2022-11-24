@@ -1,0 +1,44 @@
+## Standardizing various MSP Terminologies
+Libraries usually use various terminologies for the same properties. IDSL.FSA is able to merge the alternative names of metavaibles from different libraries into a metavariable described below. Please let us know if you have more suggestions for library standardization.
+
+| metavariable | Alternative names | | |
+|----------------|---------------|---------------|----------------|
+| retention_time | retentiontime | precursorrt | precursor_rt |
+| precursor_intensity | precursorintensity | precursorint | precursor_int |
+| precursor_type | precursortype |
+| ms_level | mslevel | spectrumtype | spectrum_type |
+| accession | db# |
+| collision_energy | collisionenergy | ce |
+| instrument_type | instrumenttype|
+| ion_mode | ionmode |
+| exact_mass | exactmass |
+
+
+## Standardizing Precursor Types
+IDSL.FSA has an option to match library fragmentation patterns based on the precursor types. In many cases, precursor types from [**NIST**](https://chemdata.nist.gov/dokuwiki/doku.php?id=peptidew:start), [**GNPS**](https://ccms-ucsd.github.io/GNPSDocumentation/featurebasedmolecularnetworking/), and [**MoNA**](https://mona.fiehnlab.ucdavis.edu/downloads) libraries are similar in the nature but different in the presentation terms; therefore, to minimize automation errors, IDSL.FSA standardize the entire precursor types to be compatible with the standard [**Standard Adduct Type**](https://github.com/idslme/IDSL.UFA/wiki/Standard-Adduct-Type) suggested by the IDSL.UFA pipeline. However, a number of precursor type terms can not be corrected unless a brute-force character replacement method is implemented. Hence, IDSL.FSA replaces the the following terms with standard IUPAC formulas in the precursor types from [Fiehn's lab adduct list](https://fiehnlab.ucdavis.edu/staff/kind/metabolomics/msadductcalculator).
+
+
+| Online Libraries | Standard format |
+|----------------|---------------|
+| *space* | *blank* |
+| Cation | M |
+| Cat | M |
+| 3ACN | C6H9N3 |
+| 2ACN | C4H6N2 |
+| ACN | C2H3N |
+| TFA | C2HF3O2 |
+| FA | CH2O2 |
+| MeOH | CH3OH |
+| Hac | C2H3O |
+| IsoProp | C3H8O |
+| DMSO | C2H6OS |
+| 4H2O | H8O4 |
+| 3H2O | H6O3 |
+| 2H2O | H4O2 |
+| 2H | H2 |
+| 3Na | Na3 |
+| 2Na | Na2 |
+| 3K | K3 |
+| 2K | K2 |
+
+IDSL.FSA also attempts to adjust the formal charge of ions for less complex adduct types with zero or a few number of carbons similar to the IDSL.UFA standard adduct type. When the formal charge is not adjustable, the original formal charge is still used to match precursor types.
