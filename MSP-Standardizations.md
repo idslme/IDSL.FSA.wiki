@@ -15,7 +15,7 @@ Libraries usually use various terminologies for the same properties. IDSL.FSA is
 
 
 ## Standardizing Precursor Types
-IDSL.FSA has an option to match library fragmentation patterns based on the precursor types. In many cases, precursor types from [**NIST**](https://chemdata.nist.gov/dokuwiki/doku.php?id=peptidew:start), [**GNPS**](https://ccms-ucsd.github.io/GNPSDocumentation/featurebasedmolecularnetworking/), and [**MoNA**](https://mona.fiehnlab.ucdavis.edu/downloads) libraries are similar in the nature but different in the presentation terms; therefore, to minimize automation errors, IDSL.FSA deconvolutes the entire precursor types and then regenerate them according to the [**Standard Adduct Type**](https://github.com/idslme/IDSL.UFA/wiki/Standard-Adduct-Type) suggested by the IDSL.UFA pipeline. However, a number of precursor type terms can not be corrected unless a brute-force character replacement method is implemented. Hence, IDSL.FSA replaces the the following terms with standard IUPAC formulas in the precursor types from [Fiehn's lab adduct list](https://fiehnlab.ucdavis.edu/staff/kind/metabolomics/msadductcalculator).
+IDSL.FSA has an option to match library fragmentation patterns based on precursor types. In many cases, precursor types from [**NIST**](https://chemdata.nist.gov/dokuwiki/doku.php?id=peptidew:start), [**GNPS**](https://ccms-ucsd.github.io/GNPSDocumentation/featurebasedmolecularnetworking/), and [**MoNA**](https://mona.fiehnlab.ucdavis.edu/downloads) libraries are similar in the nature but different in the presentation terms; therefore, to minimize automation errors, IDSL.FSA deconvolutes the entire precursor types and then regenerate them according to the [**Standard Adduct Type**](https://github.com/idslme/IDSL.UFA/wiki/Standard-Adduct-Type) suggested by the IDSL.UFA pipeline. However, a number of precursor type terms can not be corrected unless a brute-force character replacement method is implemented. Hence, IDSL.FSA replaces the the following terms with standard IUPAC formulas in the precursor types from [Fiehn's lab adduct list](https://fiehnlab.ucdavis.edu/staff/kind/metabolomics/msadductcalculator).
 
 
 | Online Libraries | Standard format |
@@ -40,5 +40,8 @@ IDSL.FSA has an option to match library fragmentation patterns based on the prec
 | 2Na | Na2 |
 | 3K | K3 |
 | 2K | K2 |
+| +3i | *blank* |
+| +2i | *blank* |
+| +i | *blank* |
 
 IDSL.FSA also attempts to adjust the formal charge of ions for less complex adduct types with zero or a few number of carbons similar to the [**IDSL.UFA Standard Adduct Type**](https://github.com/idslme/IDSL.UFA/wiki/Standard-Adduct-Type). When the formal charge is not adjustable, the original formal charge is still used to match precursor types.
