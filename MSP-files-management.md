@@ -44,15 +44,13 @@ The `msp2alignedSpectra` can generate aligned match table using ions from indivi
 ***number_processing_threads:*** number of parallel processing threads compatible with the Windows and Linux environments.
 
 ## `mgf2msp`
-The `mgf2msp` can convert Mascot generic format files (*.mgf*) into NIST mass spectra format (*.msp*). The `mgf2msp` module is fast which requires <2 sec for *.mgf* files with ~5,000 fragmentation blocks on a single thread.
+The `mgf2msp` can convert Mascot generic format files (*.mgf*) into NIST mass spectra format (*.msp*). The `mgf2msp` module is fast which requires <2 sec for *.mgf* files with ~5,000 fragmentation blocks on a single thread. The converted files are stored in the same directory with *.msp* extension.
 
 	mgf2msp(path = getwd(), MGFfile = "")
 
 ***path:*** Location of the original *.msp* file
 
 ***MGFfile:*** Name of the mgf file with its extension
-
-The converted files are stored in the same directory with *.msp* extensions.
 
 ## `mspPosNegSplitter`
 In many instances, *.msp* public libraries include both positive and negative fragmentation data in one *.msp* file. Thus, IDSL.FSA utilized a module, `mspPosNegSplitter`, to separate positive and negative MSP blocks for a rapid and efficient annotation. This module is easy to use:
@@ -68,7 +66,7 @@ In many instances, *.msp* public libraries include both positive and negative fr
 The separated MSP blocks are stored in the same directory with "_Pos" and "_Neg" suffixes.
 
 ## `FSdb2precursorType`
-The `FSdb2precursorType` can detect potential ionization pathways for molecular formulas using a vector of InChIKey values from an **FSDB**. This module only searches for the first 14 InChIKey letters; and therefore, may result with multiple potential precursor types.
+The `FSdb2precursorType` can detect potential ionization pathways for molecular formulas using a vector of InChIKey values from an **FSDB**. This module only searches for the first 14 InChIKey letters; and therefore, may result with multiple potential precursor types. This module returns a matrix of frequency for each InChIKey in the **FSDB**. The headers of the matrix columns represent precursor types.
 
 	FSdb2precursorType(InChIKeyVector, libFSdb, tableIndicator = "Frequency", number_processing_threads = 1)
 
@@ -79,8 +77,6 @@ The `FSdb2precursorType` can detect potential ionization pathways for molecular 
 ***tableIndicator:*** c("Frequency", "PrecursorMZ"). To show frequency or a median of *PrecursorMZ* values in the output dataframe for each precursor type.
 
 ***number_processing_threads:*** number of parallel processing threads compatible with the Windows and Linux environments
-
-A matrix of frequency for each InChIKey in the FSDB. The matrix column headers represent precursor types.
 
 ## `FSA_msp2Cytoscape`
 This `FSA_msp2Cytoscape` module performs pairwise MSP block analysis to create Cytoscape networks files. This module is especially beneficial to find related peaks in an analysis.

@@ -1,5 +1,5 @@
 ## Standardizing various MSP Terminologies
-Libraries usually use various terminologies for the same properties. IDSL.FSA is able to merge the alternative names of metavaibles from different libraries into a metavariable described below. Please let us know if you have more suggestions for library standardization.
+Libraries usually use various terminologies for the same properties. IDSL.FSA is able to merge the alternative names of meta-variables from different libraries into a meta-variable described below. Please let us know if you have more suggestions for library standardization.
 
 |**Metavariable**| alternative name 1| alternative name 2| alternative name 3|
 |----------------|---------------|---------------|----------------|
@@ -21,10 +21,7 @@ IDSL.FSA has an option to match library fragmentation patterns based on precurso
 | Online Libraries | Standard format |
 |----------------|---------------|
 | *space* | *blank* |
-| Cation | M |
-| Cat | M |
-| 3ACN | C6H9N3 |
-| 2ACN | C4H6N2 |
+| Cat | M + H |
 | ACN | C2H3N |
 | TFA | C2HF3O2 |
 | FA | CH2O2 |
@@ -32,16 +29,24 @@ IDSL.FSA has an option to match library fragmentation patterns based on precurso
 | Hac | C2H3O |
 | IsoProp | C3H8O |
 | DMSO | C2H6OS |
-| 4H2O | H8O4 |
-| 3H2O | H6O3 |
-| 2H2O | H4O2 |
-| 2H | H2 |
-| 3Na | Na3 |
-| 2Na | Na2 |
-| 3K | K3 |
-| 2K | K2 |
+| +9i | *blank* |
+| +8i | *blank* |
+| +7i | *blank* |
+| +6i | *blank* |
+| +5i | *blank* |
+| +4i | *blank* |
 | +3i | *blank* |
 | +2i | *blank* |
 | +i | *blank* |
+| -9i | *blank* |
+| -8i | *blank* |
+| -7i | *blank* |
+| -6i | *blank* |
+| -5i | *blank* |
+| -4i | *blank* |
+| -3i | *blank* |
+| -2i | *blank* |
+| -i | *blank* |
 
-IDSL.FSA also attempts to adjust the formal charge of ions for less complex adduct types with zero or a few number of carbons similar to the [**IDSL.UFA Standard Adduct Type**](https://github.com/idslme/IDSL.UFA/wiki/Standard-Adduct-Type). When the formal charge is not adjustable, the original formal charge is still used to match precursor types.
+
+IDSL.FSA also attempts to adjust the formal charge of ions for less complex adduct types similar to the [**IDSL.UFA Standard Adduct Type**](https://github.com/idslme/IDSL.UFA/wiki/Standard-Adduct-Type). When the formal charge is not adjustable, the original formal charge is still used to match precursor types.

@@ -7,7 +7,7 @@ To accelerate the fragment matching workflow, IDSL.FSA attempts to match a numbe
 <img src='https://github.com/idslme/IDSL.FSA/blob/main/FSA_educational_files/Spectra_matching_metrics/tryptophan_spectra.png?raw=true' width="1000px" align="center" />
 
 #
-Li *et., al.* demonstrated [spectral entropy](https://www.nature.com/articles/s41592-021-01331-z) can outperform dot product (also known as cosine similarity) in spectra similarity measurement. We incorporated spectral entropy as well as dot product and [normalized Euclidean mass error (NEME)](https://pubs.acs.org/doi/10.1021/acs.analchem.2c00563) in the IDSL.FSA package to provide multi-dimensional comparison between two fragmentation spectra.
+[Li *et., al.*](https://www.nature.com/articles/s41592-021-01331-z) demonstrated spectral entropy can outperform dot product (also known as cosine similarity) in spectra similarity measurement. We incorporated spectral entropy as well as dot product and [normalized Euclidean mass error (NEME)](https://pubs.acs.org/doi/10.1021/acs.analchem.2c00563) in the IDSL.FSA package to provide multi-dimensional comparison between two fragmentation spectra.
 
 ## Spectral Entropy Similarity
 **Spectral entropy** measurement includes all matched and unmatched peaks.
