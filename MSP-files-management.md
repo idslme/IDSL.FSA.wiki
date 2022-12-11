@@ -20,18 +20,22 @@ The `msp2FSdb` module can generate organized [**Fragmentation Spectra DataBase (
 
 ***number_processing_threads:*** number of parallel processing threads compatible with the Windows and Linux environments.
 
-## `msp2alignedSpectra`
-The `msp2alignedSpectra` can generate aligned match table using ions from individual MSP blocks.
+## `msp2alignedSpectraMatrix`
+The `msp2alignedSpectraMatrix` can generate aligned match table using ions from individual MSP blocks.
 
-	msp2alignedSpectra(path = getwd(), MSPfile = "", minDetectionFreq = 100, massAccuracy = 0,
-			   allowedNominalMass = FALSE, allowedWeightedSpectralEntropy = TRUE,
-			   noiseRemovalRatio = 0.01, number_processing_threads = 1)
+	msp2alignedSpectraMatrix(path = getwd(), MSPfile = "", minDetectionFreq = 100, selectedFSdbIDs = NULL,
+				dimension = "wide", massAccuracy = 0.01, allowedNominalMass = FALSE,
+				allowedWeightedSpectralEntropy = TRUE, noiseRemovalRatio = 0.01, number_processing_threads = 1
 
 ***path:*** Address of *.msp* file
 
-***MSPfile:*** The *.msp* file name
+***MSPfile:*** A .msp file name or FSDB in .Rdata format
 
 ***minDetectionFreq:*** The minimum frequency of detection for an ion across the entire MSP blocks
+
+***selectedFSdbIDs:*** selected MSP block/FSDB IDs to limit the screening to specific ion blocks
+
+***dimension:*** c("wide", "long"). *wide* or *long* alignment matrix output
 
 ***massAccuracy:*** Mass accuracy (Da)
 
