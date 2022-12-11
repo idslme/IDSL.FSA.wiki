@@ -29,7 +29,7 @@ The `msp2alignedSpectraMatrix` can generate aligned match table using ions from 
 
 ***path:*** Address of *.msp* file
 
-***MSPfile:*** A .msp file name or FSDB in .Rdata format
+***MSPfile:*** A *.msp* file name or FSDB in *.Rdata* format
 
 ***minDetectionFreq:*** The minimum frequency of detection for an ion across the entire MSP blocks
 
@@ -91,7 +91,7 @@ This `FSA_msp2Cytoscape` module performs pairwise MSP block analysis to create C
 
 ***path:*** address of *.msp* file
 
-***MSPfile:*** name of *.msp* file
+***MSPfile:*** A *.msp* file name or FSDB in *.Rdata* format
 
 ***mspVariableVector:*** a vector of MSP variables
 
@@ -120,7 +120,7 @@ This `FSA_uniqueMSPblockTagger` module performs pairwise MSP blocks analysis to 
 
 ***path:*** address of *.msp* file
 
-***MSPfile:*** name of *.msp* file
+***MSPfile:*** A *.msp* file name or FSDB in *.Rdata* format
 
 ***aggregateBy:*** a variable to aggregate the MSP blocks based on
 
