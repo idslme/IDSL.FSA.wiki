@@ -21,6 +21,8 @@ IDSL.FSA has an option to match library fragmentation patterns based on precurso
 | Online Libraries | Standard format |
 |----------------|---------------|
 | *space* | *blank* |
+| *period(.)* | *blank* |
+| *asterik*(*) | *blank* |
 | Cat | M + H |
 | ACN | C2H3N |
 | TFA | C2HF3O2 |
@@ -29,6 +31,10 @@ IDSL.FSA has an option to match library fragmentation patterns based on precurso
 | Hac | C2H3O |
 | IsoProp | C3H8O |
 | DMSO | C2H6OS |
+| [M]-- | [M]2- |
+| [M]++ | [M]2+ |
+| [M]1- | [M]- |
+| [M]1+ | [M]+ |
 | +9i | *blank* |
 | +8i | *blank* |
 | +7i | *blank* |

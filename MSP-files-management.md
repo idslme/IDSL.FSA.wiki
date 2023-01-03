@@ -4,7 +4,7 @@ IDSL.FSA was designed to manage *.msp* format mass spectrometry files with vario
 The `msp2FSdb` module can generate organized [**Fragmentation Spectra DataBase (FSDB)**](https://github.com/idslme/IDSL.FSA/wiki/Fragmentation-Spectra-DataBase-(FSDB)) libraries for data parsing using one or multiple *.msp* files for a comprehensive screening. Additionally, this module is able to deconvolute MSP blocks containing multiple *PrecursorMZ* values in a msp line (e.g. `PrecursorMZ: 208.0615, 146.0611` for *N-Benzoylserine* in negative mode). The `msp2FSdb` module was designed to be consistent with various *.msp* files structures particularly from [**NIST**](https://chemdata.nist.gov/dokuwiki/doku.php?id=peptidew:start), [**GNPS**](https://ccms-ucsd.github.io/GNPSDocumentation/featurebasedmolecularnetworking/), [**MoNA**](https://mona.fiehnlab.ucdavis.edu/downloads), [**IDSL.CSA**](https://github.com/idslme/IDSL.CSA) libraries. The `msp2FSdb` module generally can work for any *.msp* files as long as `Num Peaks` rows are available in the *.msp* file.
 
 	msp2FSdb(path = getwd(), MSPfile_vector = "", massIntegrationWindow = 0, allowedNominalMass = FALSE,
-		allowedWeightedSpectralEntropy = TRUE, noiseRemovalRatio = 0.01, number_processing_threads = 1)
+		 allowedWeightedSpectralEntropy = TRUE, noiseRemovalRatio = 0.01, number_processing_threads = 1)
 
 ***path:*** address of *.msp* file
 
@@ -24,8 +24,8 @@ The `msp2FSdb` module can generate organized [**Fragmentation Spectra DataBase (
 The `msp2alignedSpectraMatrix` can generate aligned match table using ions from individual MSP blocks.
 
 	msp2alignedSpectraMatrix(path = getwd(), MSPfile = "", minDetectionFreq = 100, selectedFSdbIDs = NULL,
-				dimension = "wide", massAccuracy = 0.01, allowedNominalMass = FALSE,
-				allowedWeightedSpectralEntropy = TRUE, noiseRemovalRatio = 0.01, number_processing_threads = 1
+				 dimension = "wide", massAccuracy = 0.01, allowedNominalMass = FALSE,
+				 allowedWeightedSpectralEntropy = TRUE, noiseRemovalRatio = 0.01, number_processing_threads = 1
 
 ***path:*** Address of *.msp* file
 
@@ -86,8 +86,8 @@ The `FSdb2precursorType` can detect potential ionization pathways for molecular 
 This `FSA_msp2Cytoscape` module performs pairwise MSP block analysis to create Cytoscape networks files. This module is especially beneficial to find related peaks in an analysis.
 
 	FSA_msp2Cytoscape(path = getwd(), MSPfile = "", mspVariableVector = NULL, mspNodeID = NULL,
-	massError = 0.01, RTtolerance = NA, minEntropySimilarity = 0.75, allowedNominalMass = FALSE,
-	allowedWeightedSpectralEntropy = TRUE, noiseRemovalRatio = 0.01, number_processing_threads = 1)
+			  massError = 0.01, RTtolerance = NA, minEntropySimilarity = 0.75, allowedNominalMass = FALSE,
+			  allowedWeightedSpectralEntropy = TRUE, noiseRemovalRatio = 0.01, number_processing_threads = 1)
 
 ***path:*** address of *.msp* file
 
@@ -115,8 +115,9 @@ This `FSA_msp2Cytoscape` module performs pairwise MSP block analysis to create C
 This `FSA_uniqueMSPblockTagger` module performs pairwise MSP blocks analysis to remove similar MSP blocks in an *.msp* file.
 
 	FSA_uniqueMSPblockTagger(path = getwd(), MSPfile = "", aggregateBy = "Name", massError = 0.01,
-	RTtolerance = NA, minEntropySimilarity = 0.75, noiseRemovalRatio = 0.01, allowedNominalMass = FALSE,
-	allowedWeightedSpectralEntropy = TRUE, number_processing_threads = 1)
+				 RTtolerance = NA, minEntropySimilarity = 0.75, noiseRemovalRatio = 0.01,
+				 allowedNominalMass = FALSE, allowedWeightedSpectralEntropy = TRUE, plotSpectra = FALSE,
+				 number_processing_threads = 1)
 
 ***path:*** address of *.msp* file
 
@@ -135,5 +136,39 @@ This `FSA_uniqueMSPblockTagger` module performs pairwise MSP blocks analysis to 
 ***allowedNominalMass:*** c(`TRUE`, `FALSE`). Select `TRUE` only for nominal mass analysis.
 
 ***allowedWeightedSpectralEntropy:*** c(`TRUE`, `FALSE`). Weighted entropy to measure entropy similarity score.
+
+***plotSpectra:*** c(`TRUE`, `FALSE`). Select `TRUE` to plot similar spectra in individual folders
+
+***number_processing_threads:*** number of parallel processing threads compatible with the Windows and Linux environments.
+
+# `FSA_uniqueMSPblockTaggerUntargeted`
+This `FSA_uniqueMSPblockTagger` module performs pairwise MSP blocks analysis to remove similar MSP blocks in an *.msp* file only using a retention time window.
+
+	FSA_uniqueMSPblockTaggerUntargeted(path = getwd(), MSPfile_vector, minCSAdetectionFrequency = 20,
+					   minEntropySimilarity = 0.75, massError = 0.01, massErrorPrecursor = 0.01,
+					   RTtolerance = 0.1, noiseRemovalRatio = 0.01, allowedNominalMass = FALSE,
+					   allowedWeightedSpectralEntropy = TRUE, plotSpectra = FALSE, number_processing_threads = 1)
+
+***path:*** address of *.msp* file
+
+***MSPfile_vector:*** a vector of *.msp* file names
+
+***minCSAdetectionFrequency:*** minimum CSA detection frequency
+
+***minEntropySimilarity:*** Minimum entropy similarity score
+
+***massError:*** Mass accuracy in Da
+
+***massErrorPrecursor:*** Mass accuracy of precursor in Da
+
+***RTtolerance:*** Retention time tolerance (min) to match MSP blocks. Select *NA* to ignore retention time match. This option is especially beneficial to find co-occurring compounds.
+
+***noiseRemovalRatio:*** Noise level removal relative to the basepeak to measure entropy similarity score (0-1)
+
+***allowedNominalMass:*** c(`TRUE`, `FALSE`). Select `TRUE` only for nominal mass analysis.
+
+***allowedWeightedSpectralEntropy:*** c(`TRUE`, `FALSE`). Weighted entropy to measure entropy similarity score.
+
+***plotSpectra:*** c(`TRUE`, `FALSE`). Select `TRUE` to plot similar spectra in individual folders
 
 ***number_processing_threads:*** number of parallel processing threads compatible with the Windows and Linux environments.
