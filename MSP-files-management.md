@@ -141,7 +141,7 @@ This `FSA_uniqueMSPblockTagger` module performs pairwise MSP blocks analysis to 
 
 ***number_processing_threads:*** number of parallel processing threads compatible with the Windows and Linux environments.
 
-# `FSA_uniqueMSPblockTaggerUntargeted`
+## `FSA_uniqueMSPblockTaggerUntargeted`
 This `FSA_uniqueMSPblockTagger` module performs pairwise MSP blocks analysis to remove similar MSP blocks in an *.msp* file only using a retention time window.
 
 	FSA_uniqueMSPblockTaggerUntargeted(path = getwd(), MSPfile_vector, minCSAdetectionFrequency = 20,
