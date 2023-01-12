@@ -20,12 +20,13 @@ The `msp2FSdb` module can generate organized [**Fragmentation Spectra DataBase (
 
 ***number_processing_threads:*** number of parallel processing threads compatible with the Windows and Linux environments.
 
-## `msp2alignedSpectraMatrix`
-The `msp2alignedSpectraMatrix` can generate aligned match table using ions from individual MSP blocks.
+## `msp2TrainingMatrix`
+The `msp2TrainingMatrix` can generate aligned match table using ions from individual MSP blocks.
 
-	msp2alignedSpectraMatrix(path = getwd(), MSPfile = "", minDetectionFreq = 100, selectedFSdbIDs = NULL,
-				 dimension = "wide", massAccuracy = 0.01, allowedNominalMass = FALSE,
-				 allowedWeightedSpectralEntropy = TRUE, noiseRemovalRatio = 0.01, number_processing_threads = 1
+	msp2TrainingMatrix(path = getwd(), MSPfile = "", minDetectionFreq = 100, selectedFSdbIDs = NULL,
+			   dimension = "wide", massAccuracy = 0.01, allowedNominalMass = FALSE,
+			   allowedWeightedSpectralEntropy = TRUE, noiseRemovalRatio = 0.01,
+			   number_processing_threads = 1
 
 ***path:*** Address of *.msp* file
 
@@ -83,7 +84,7 @@ The `FSdb2precursorType` can detect potential ionization pathways for molecular 
 ***number_processing_threads:*** number of parallel processing threads compatible with the Windows and Linux environments
 
 ## `FSA_msp2Cytoscape`
-This `FSA_msp2Cytoscape` module performs pairwise MSP block analysis to create Cytoscape networks files. This module is especially beneficial to find related peaks in an analysis.
+This `FSA_msp2Cytoscape` module performs pairwise MSP block analysis to create [Cytoscape](https://cytoscape.org/) networks files. This module is especially beneficial to find related peaks in an analysis.
 
 	FSA_msp2Cytoscape(path = getwd(), MSPfile = "", mspVariableVector = NULL, mspNodeID = NULL,
 			  massError = 0.01, RTtolerance = NA, minEntropySimilarity = 0.75, allowedNominalMass = FALSE,
@@ -147,7 +148,8 @@ This `FSA_uniqueMSPblockTagger` module performs pairwise MSP blocks analysis to 
 	FSA_uniqueMSPblockTaggerUntargeted(path = getwd(), MSPfile_vector, minCSAdetectionFrequency = 20,
 					   minEntropySimilarity = 0.75, massError = 0.01, massErrorPrecursor = 0.01,
 					   RTtolerance = 0.1, noiseRemovalRatio = 0.01, allowedNominalMass = FALSE,
-					   allowedWeightedSpectralEntropy = TRUE, plotSpectra = FALSE, number_processing_threads = 1)
+					   allowedWeightedSpectralEntropy = TRUE, plotSpectra = FALSE,
+					   number_processing_threads = 1)
 
 ***path:*** address of *.msp* file
 
@@ -161,7 +163,7 @@ This `FSA_uniqueMSPblockTagger` module performs pairwise MSP blocks analysis to 
 
 ***massErrorPrecursor:*** Mass accuracy of precursor in Da
 
-***RTtolerance:*** Retention time tolerance (min) to match MSP blocks. Select *NA* to ignore retention time match. This option is especially beneficial to find co-occurring compounds.
+***RTtolerance:*** Retention time tolerance (min) to match MSP blocks.
 
 ***noiseRemovalRatio:*** Noise level removal relative to the basepeak to measure entropy similarity score (0-1)
 

@@ -27,6 +27,7 @@ IDSL.FSA has an option to match library fragmentation patterns based on precurso
 | ACN | C2H3N |
 | TFA | C2HF3O2 |
 | FA | CH2O2 |
+| formate | CHO2 |
 | MeOH | CH3OH |
 | Hac | C2H3O |
 | IsoProp | C3H8O |
