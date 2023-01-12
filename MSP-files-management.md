@@ -16,17 +16,16 @@ The `msp2FSdb` module can generate organized [**Fragmentation Spectra DataBase (
 
 ***allowedWeightedSpectralEntropy:*** c(`TRUE`, `FALSE`). Weighted entropy to measure entropy similarity score.
 
-***noiseRemovalRatio:*** Noise level removal relative to the basepeak to measure entropy similarity score (0-1)
+***noiseRemovalRatio:*** noise removal ratio relative to the basepeak to measure entropy similarity score (0-1)
 
 ***number_processing_threads:*** number of parallel processing threads compatible with the Windows and Linux environments.
 
 ## `msp2TrainingMatrix`
 The `msp2TrainingMatrix` can generate aligned match table using ions from individual MSP blocks.
 
-	msp2TrainingMatrix(path = getwd(), MSPfile = "", minDetectionFreq = 100, selectedFSdbIDs = NULL,
-			   dimension = "wide", massAccuracy = 0.01, allowedNominalMass = FALSE,
-			   allowedWeightedSpectralEntropy = TRUE, noiseRemovalRatio = 0.01,
-			   number_processing_threads = 1)
+	msp2TrainingMatrix(path = getwd(), MSPfile = "", minDetectionFreq = 100, selectedFSdbIDs = NULL, dimension = "wide",
+			   massAccuracy = 0.01, allowedNominalMass = FALSE, allowedWeightedSpectralEntropy = TRUE,
+			   noiseRemovalRatio = 0.01, number_processing_threads = 1)
 
 ***path:*** Address of *.msp* file
 
@@ -44,7 +43,7 @@ The `msp2TrainingMatrix` can generate aligned match table using ions from indivi
 
 ***allowedWeightedSpectralEntropy:*** c(`TRUE`, `FALSE`). Weighted entropy to measure entropy similarity score.
 
-***noiseRemovalRatio:*** Noise level removal relative to the basepeak to measure entropy similarity score (0-1)
+***noiseRemovalRatio:*** noise removal ratio relative to the basepeak to measure entropy similarity score (0-1)
 
 ***number_processing_threads:*** number of parallel processing threads compatible with the Windows and Linux environments.
 
@@ -108,7 +107,7 @@ This `FSA_msp2Cytoscape` module performs pairwise MSP block analysis to create [
 
 ***allowedWeightedSpectralEntropy:*** c(`TRUE`, `FALSE`). Weighted entropy to measure entropy similarity score.
 
-***noiseRemovalRatio:*** Noise level removal relative to the basepeak to measure entropy similarity score (0-1)
+***noiseRemovalRatio:*** noise removal ratio relative to the basepeak to measure entropy similarity score (0-1)
 
 ***number_processing_threads:*** number of parallel processing threads compatible with the Windows and Linux environments
 
@@ -132,7 +131,7 @@ This `FSA_uniqueMSPblockTagger` module performs pairwise MSP blocks analysis to 
 
 ***minEntropySimilarity:*** Minimum entropy similarity score
 
-***noiseRemovalRatio:*** Noise level removal relative to the basepeak to measure entropy similarity score (0-1)
+***noiseRemovalRatio:*** noise removal ratio relative to the basepeak to measure entropy similarity score (0-1)
 
 ***allowedNominalMass:*** c(`TRUE`, `FALSE`). Select `TRUE` only for nominal mass analysis.
 
@@ -165,7 +164,7 @@ This `FSA_uniqueMSPblockTagger` module performs pairwise MSP blocks analysis to 
 
 ***RTtolerance:*** Retention time tolerance (min) to match MSP blocks.
 
-***noiseRemovalRatio:*** Noise level removal relative to the basepeak to measure entropy similarity score (0-1)
+***noiseRemovalRatio:*** noise removal ratio relative to the basepeak to measure entropy similarity score (0-1)
 
 ***allowedNominalMass:*** c(`TRUE`, `FALSE`). Select `TRUE` only for nominal mass analysis.
 
