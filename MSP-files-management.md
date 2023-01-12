@@ -26,7 +26,7 @@ The `msp2TrainingMatrix` can generate aligned match table using ions from indivi
 	msp2TrainingMatrix(path = getwd(), MSPfile = "", minDetectionFreq = 100, selectedFSdbIDs = NULL,
 			   dimension = "wide", massAccuracy = 0.01, allowedNominalMass = FALSE,
 			   allowedWeightedSpectralEntropy = TRUE, noiseRemovalRatio = 0.01,
-			   number_processing_threads = 1
+			   number_processing_threads = 1)
 
 ***path:*** Address of *.msp* file
 
