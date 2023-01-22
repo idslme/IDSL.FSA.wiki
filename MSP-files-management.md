@@ -3,7 +3,7 @@ IDSL.FSA was designed to manage *.msp* format mass spectrometry files with vario
 ## `msp2FSdb`
 The `msp2FSdb` module can generate organized [**Fragmentation Spectra DataBase (FSDB)**](https://github.com/idslme/IDSL.FSA/wiki/Fragmentation-Spectra-DataBase-(FSDB)) libraries for data parsing using one or multiple *.msp* files for a comprehensive screening. Additionally, this module is able to deconvolute MSP blocks containing multiple *PrecursorMZ* values in a msp line (e.g. `PrecursorMZ: 208.0615, 146.0611` for *N-Benzoylserine* in negative mode). The `msp2FSdb` module was designed to be consistent with various *.msp* files structures particularly from [**NIST**](https://chemdata.nist.gov/dokuwiki/doku.php?id=peptidew:start), [**GNPS**](https://ccms-ucsd.github.io/GNPSDocumentation/featurebasedmolecularnetworking/), [**MoNA**](https://mona.fiehnlab.ucdavis.edu/downloads), [**IDSL.CSA**](https://github.com/idslme/IDSL.CSA) libraries. The `msp2FSdb` module generally can work for any *.msp* files as long as `Num Peaks` rows are available in the *.msp* file.
 
-	msp2FSdb(path = getwd(), MSPfile_vector = "", massIntegrationWindow = 0, allowedNominalMass = FALSE,
+	msp2FSdb(path, MSPfile_vector = "", massIntegrationWindow = 0, allowedNominalMass = FALSE,
 		 allowedWeightedSpectralEntropy = TRUE, noiseRemovalRatio = 0.01, number_processing_threads = 1)
 
 ***path:*** address of *.msp* file
@@ -23,7 +23,7 @@ The `msp2FSdb` module can generate organized [**Fragmentation Spectra DataBase (
 ## `msp2TrainingMatrix`
 The `msp2TrainingMatrix` can generate aligned match table using ions from individual MSP blocks.
 
-	msp2TrainingMatrix(path = getwd(), MSPfile = "", minDetectionFreq = 100, selectedFSdbIDs = NULL, dimension = "wide",
+	msp2TrainingMatrix(path, MSPfile = "", minDetectionFreq = 100, selectedFSdbIDs = NULL, dimension = "wide",
 			   massAccuracy = 0.01, allowedNominalMass = FALSE, allowedWeightedSpectralEntropy = TRUE,
 			   noiseRemovalRatio = 0.01, number_processing_threads = 1)
 
@@ -50,7 +50,7 @@ The `msp2TrainingMatrix` can generate aligned match table using ions from indivi
 ## `mgf2msp`
 The `mgf2msp` can convert Mascot generic format files (*.mgf*) into NIST mass spectra format (*.msp*). The `mgf2msp` module is fast which requires <2 sec for *.mgf* files with ~5,000 fragmentation blocks on a single thread. The converted files are stored in the same directory with *.msp* extension.
 
-	mgf2msp(path = getwd(), MGFfile = "")
+	mgf2msp(path, MGFfile = "")
 
 ***path:*** Location of the original *.msp* file
 
@@ -59,7 +59,7 @@ The `mgf2msp` can convert Mascot generic format files (*.mgf*) into NIST mass sp
 ## `mspPosNegSplitter`
 In many instances, *.msp* public libraries include both positive and negative fragmentation data in one *.msp* file. Thus, IDSL.FSA utilized a module, `mspPosNegSplitter`, to separate positive and negative MSP blocks for a rapid and efficient annotation. This module is easy to use:
 
-	mspPosNegSplitter(path = getwd(), MSPfile = "", number_processing_threads = 1)
+	mspPosNegSplitter(path, MSPfile = "", number_processing_threads = 1)
 
 ***path:*** Location of the original *.msp* file
 
@@ -85,7 +85,7 @@ The `FSdb2precursorType` can detect potential ionization pathways for molecular 
 ## `FSA_msp2Cytoscape`
 This `FSA_msp2Cytoscape` module performs pairwise MSP block analysis to create [Cytoscape](https://cytoscape.org/) networks files. This module is especially beneficial to find related peaks in an analysis.
 
-	FSA_msp2Cytoscape(path = getwd(), MSPfile = "", mspVariableVector = NULL, mspNodeID = NULL,
+	FSA_msp2Cytoscape(path, MSPfile = "", mspVariableVector = NULL, mspNodeID = NULL,
 			  massError = 0.01, RTtolerance = NA, minEntropySimilarity = 0.75, allowedNominalMass = FALSE,
 			  allowedWeightedSpectralEntropy = TRUE, noiseRemovalRatio = 0.01, number_processing_threads = 1)
 
@@ -114,7 +114,7 @@ This `FSA_msp2Cytoscape` module performs pairwise MSP block analysis to create [
 ## `FSA_uniqueMSPblockTagger`
 This `FSA_uniqueMSPblockTagger` module performs pairwise MSP blocks analysis to remove similar MSP blocks in an *.msp* file.
 
-	FSA_uniqueMSPblockTagger(path = getwd(), MSPfile = "", aggregateBy = "Name", massError = 0.01,
+	FSA_uniqueMSPblockTagger(path, MSPfile = "", aggregateBy = "Name", massError = 0.01,
 				 RTtolerance = NA, minEntropySimilarity = 0.75, noiseRemovalRatio = 0.01,
 				 allowedNominalMass = FALSE, allowedWeightedSpectralEntropy = TRUE, plotSpectra = FALSE,
 				 number_processing_threads = 1)
@@ -144,7 +144,7 @@ This `FSA_uniqueMSPblockTagger` module performs pairwise MSP blocks analysis to 
 ## `FSA_uniqueMSPblockTaggerUntargeted`
 This `FSA_uniqueMSPblockTagger` module performs pairwise MSP blocks analysis to remove similar MSP blocks in an *.msp* file only using a retention time window.
 
-	FSA_uniqueMSPblockTaggerUntargeted(path = getwd(), MSPfile_vector, minCSAdetectionFrequency = 20,
+	FSA_uniqueMSPblockTaggerUntargeted(path, MSPfile_vector, minCSAdetectionFrequency = 20,
 					   minEntropySimilarity = 0.75, massError = 0.01, massErrorPrecursor = 0.01,
 					   RTtolerance = 0.1, noiseRemovalRatio = 0.01, allowedNominalMass = FALSE,
 					   allowedWeightedSpectralEntropy = TRUE, plotSpectra = FALSE,
